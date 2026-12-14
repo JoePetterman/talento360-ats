@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talento360 ATS</title>
+<meta name="description" content="Plataforma de reclutamiento y selección para pymes de Iquitos: centraliza postulaciones y da seguimiento a cada candidato.">
+<meta property="og:title" content="Talento360 ATS">
+<meta property="og:description" content="Centraliza las postulaciones, da seguimiento a cada candidato y coordina con las áreas desde un solo lugar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f3b57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3b57'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%235fd0d0'%3ET360%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Aplicación web de demostración de un sistema de seguimiento de candidatos (ATS) para pequeñas y medianas empresas. Permite iniciar sesión por rol, recibir postulaciones de varios canales, filtrar candidatos, detectar duplicados, mover postulantes por etapas en un tablero, programar entrevistas y exportar reportes. Interfaz azul marino y turquesa, estilo software de recursos humanos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f6f7,#0b1d27);--card:light-dark(#fff,#12293a);--ink:light-dark(#173042,#e3eef2);--mute:light-dark(#5c7282,#93aab8);--line:light-dark(#d7e4e7,#24405199);--nav:#0f3b57;--tl:#1a9a9a;--tl2:light-dark(#e2f4f4,#16393f);--red:#e0533f;--yel:#e5a800;--grn:#2bab6e;--blu:#3a6fd8;--pur:#7b55d6;--wa:#25a35a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #1a9a9a88;outline-offset:1px}
+button{cursor:pointer;border:0;border-radius:9px;padding:9px 14px;min-height:40px;font-weight:600;background:var(--tl2);color:var(--ink)}
+button.p{background:var(--tl);color:#fff}button.d{background:var(--nav);color:#fff}button.x{background:transparent;border:1.5px solid var(--line)}
+h1,h2,h3{margin:0;line-height:1.15}.mute{color:var(--mute)}.sm{font-size:13px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#login .art{background:var(--nav);color:#fff;padding:48px clamp(20px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative;overflow:hidden}
+#login .art h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}#login .art h1 b{color:#5fd0d0}
+#login .art p{font-size:17px;max-width:30em;color:#cfe6ee;margin:0}
+.mini{background:#fff;color:#173042;border-radius:14px;padding:14px;max-width:460px;box-shadow:0 20px 50px #0006}
+.mini .k{display:flex;gap:8px}.mini .k div{flex:1;border:1.5px solid #d7e4e7;border-radius:9px;padding:6px;text-align:center;font-size:12px}.mini .k b{display:block;font-size:20px;color:#0f3b57}
+.mini .r{display:flex;gap:8px;align-items:center;border-bottom:1px solid #e6eef0;padding:6px 0;font-size:13px}
+#login form{align-self:center;justify-self:center;width:min(420px,100%);padding:32px 20px;display:grid;gap:14px}
+#login form h2{font-size:28px}
+.quick{display:grid;gap:8px}.quick button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);padding:10px 12px}
+.quick button small{color:var(--mute);font-weight:500}
+@media(max-width:820px){#login{grid-template-columns:1fr}#login .art{padding-block:32px}.mini{display:none}}
+</style>
+<section id="login">
+  <div class="art">
+    <h1>Talento360 <b>ATS</b></h1>
+    <p>Centraliza las postulaciones, da seguimiento a cada candidato y coordina con las áreas desde un solo lugar.</p>
+    <div class="mini" aria-hidden="true">
+      <div class="k"><div><b>4</b>Vacantes</div><div><b>24</b>Candidatos</div><div><b>5</b>Entrevistas</div></div>
+      <div class="r"><span class="tag" style="background:#25a35a">WhatsApp</span> María Torres – Vendedora</div>
+      <div class="r"><span class="tag" style="background:#3a6fd8">Correo</span> Luis Ramos – Almacenero</div>
+      <div class="r"><span class="tag" style="background:#7b55d6">Carga masiva</span> 12 CV importados</div>
+    </div>
+  </div>
+  <form id="lf" autocomplete="off">
+    <h2>Iniciar sesión</h2>
+    <p class="mute sm" style="margin:0">Versión de demostración con usuarios de prueba.</p>
+    <label>Correo<input id="le" type="email" required placeholder="usuario@talento360.pe"></label>
+    <label>Contraseña<input id="lp" type="password" required placeholder="demo123"></label>
+    <div id="lerr" class="sm" style="color:var(--red)"></div>
+    <button class="p" type="submit">Ingresar</button>
+    <p class="sm mute" style="margin:6px 0 0">Acceso rápido por rol (contraseña: demo123)</p>
+    <div class="quick" id="quick"></div>
+  </form>
+</section>
+
+<style>
+#app{display:none;min-height:100vh;grid-template-columns:240px minmax(0,1fr)}
+#side{background:var(--nav);color:#dbeaf0;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+#side .brand{font-weight:800;font-size:22px;color:#fff;padding:4px 10px 16px}#side .brand b{color:#5fd0d0}
+#side nav button{display:flex;gap:10px;align-items:center;width:100%;background:transparent;color:#dbeaf0;text-align:left;font-weight:500;padding:10px 12px}
+#side nav button[aria-current=true]{background:#1a9a9a;color:#fff;font-weight:700}
+#side nav button svg{width:20px;height:20px;flex:none}
+#side .me{margin-top:auto;border-top:1px solid #ffffff22;padding:12px 10px 0;font-size:13px}
+#side .me b{display:block;color:#fff;font-size:14px}
+#top{display:flex;align-items:center;gap:12px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+#top h1{font-size:22px;flex:1}
+#menu{display:none}
+.bell{position:relative;background:var(--tl2)}.bell i{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-style:normal;font-size:11px;border-radius:9px;padding:1px 6px}
+#view{padding:22px 24px 60px;max-width:1300px;width:100%}
+.demo{font-size:12.5px;color:var(--mute);margin:0 0 14px}
+@media(max-width:900px){#app{grid-template-columns:1fr}#side{position:fixed;left:0;top:0;z-index:30;width:250px;transform:translateX(-105%);transition:transform .2s}#side.open{transform:none}#menu{display:inline-flex}#top{padding:10px 14px}#view{padding:16px 14px 60px}}
+</style>
+<div id="app">
+  <aside id="side">
+    <div class="brand">Talento360 <b>ATS</b></div>
+    <nav id="nav"></nav>
+    <div class="me"><b id="meName"></b><span id="meRole"></span><br><span id="meCo" class="sm"></span>
+      <div style="display:flex;gap:6px;margin-top:10px"><button class="x" id="out" style="color:#fff;border-color:#ffffff44;flex:1">Salir</button><button class="x" id="reset" style="color:#fff;border-color:#ffffff44;flex:1">Reiniciar demo</button></div>
+    </div>
+  </aside>
+  <main>
+    <header id="top"><button id="menu" class="x" aria-label="Menú">☰</button><h1 id="ttl"></h1>
+      <button class="bell" id="bell" aria-label="Notificaciones">🔔<i id="bn" hidden></i></button></header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<style>
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kpi b{display:block;font-size:34px;font-weight:800;color:var(--tl);line-height:1.1}.kpi span{color:var(--mute);font-size:14px}
+.al{border-radius:9px;padding:10px 12px;margin:6px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.al.r{background:light-dark(#fde8e6,#3b1f1c);border-left:5px solid var(--red)}.al.y{background:light-dark(#fff4d6,#3a3014);border-left:5px solid var(--yel)}.al.g{background:light-dark(#e3f6ee,#173a2b);border-left:5px solid var(--grn)}.al.b{background:light-dark(#e6eefc,#1b2a46);border-left:5px solid var(--blu)}
+.al button{min-height:34px;padding:5px 10px;font-size:13px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:10px;padding:2px 8px;color:#fff;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;border-radius:10px;padding:2px 9px;background:var(--tl2);margin:2px 3px 2px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.sb{justify-content:space-between}
+.bar{height:12px;border-radius:6px;background:var(--tl)}
+.bl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.bl .tr{background:var(--tl2);border-radius:6px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+tr.click{cursor:pointer}tr.click:hover{background:var(--tl2)}
+tr.dup{background:light-dark(#fff4d6,#3a3014)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.filters label{font-size:13px;color:var(--mute)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+/* kanban */
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:light-dark(#e8f0f2,#0f2433);border-radius:12px;padding:8px;min-height:300px}
+.col h4{margin:0 0 8px;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;display:flex;justify-content:space-between}
+.col.over{outline:3px dashed var(--tl)}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;cursor:grab;font-size:14px}
+.kc b{display:block}.kc select{font-size:13px;padding:4px 6px;margin-top:6px;min-height:32px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:180px}
+.day.today{border:2px solid var(--tl)}.day h4{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.ev{background:var(--tl);color:#fff;border-radius:7px;padding:5px 7px;font-size:12.5px;margin-bottom:6px;cursor:pointer}
+@media(max-width:800px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* modal & drawer */
+.ov{position:fixed;inset:0;background:#0009;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:5vh 12px;overflow:auto}
+.md{background:var(--card);border-radius:16px;padding:20px;width:min(560px,100%);display:grid;gap:12px}
+.md h2{font-size:20px}.md label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.md .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dr{position:fixed;top:0;right:0;height:100vh;width:min(520px,100%);background:var(--card);z-index:45;box-shadow:-10px 0 40px #0005;overflow:auto;padding:20px;display:grid;gap:14px;align-content:start}
+.hist{border-left:3px solid var(--tl);padding-left:12px;font-size:13.5px}.hist div{margin-bottom:6px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;padding:12px 18px;border-radius:10px;z-index:60;display:none;max-width:92vw;box-shadow:0 8px 30px #0005}
+.stars button{background:none;font-size:26px;padding:0 3px;min-height:36px;color:#c9d6db}.stars button.on{color:#e5a800}
+#np{position:fixed;top:64px;right:16px;width:min(380px,94vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;z-index:40;padding:14px;box-shadow:0 14px 40px #0004;display:none}
+#np .n{border-bottom:1px solid var(--line);padding:8px 0;font-size:13.5px}
+</style>
+<div id="toast" role="status"></div>
+<div id="np"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+n);return ds(x)};
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const anos=n=>n+(n==1?' año':' años');
+const DAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const fmt=s=>{const d=pd(s);return DAYS[d.getDay()]+' '+d.getDate()+'/'+pad(d.getMonth()+1)};
+const now=()=>{const d=new Date();return today()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const CANAL={WhatsApp:'var(--wa)',Correo:'var(--blu)','Carga masiva':'var(--pur)',Web:'var(--tl)',LinkedIn:'#0a66c2'};
+const STC=['#7b8a95','#d49a00','#1a9a9a','#2bab6e','#0f3b57','#9a5bd1','#c0504d'];
+const tagC=c=>`<span class="tag" style="background:${CANAL[c]||'#7b8a95'}">${esc(c)}</span>`;
+const KEY='t360demo_v1';
+let S, me=null, view='panel', downloads=null, sel={vac:null,week:0,f:{}};
+
+/* ---------- datos de ejemplo ---------- */
+function seed(){
+  const t=today();
+  const users=[
+    {id:'u1',nom:'Valeria Mendoza Silva',email:'valeria@talento360.pe',rol:'admin',area:'Recursos Humanos'},
+    {id:'u2',nom:'Carlos Arévalo Ríos',email:'carlos@talento360.pe',rol:'analista',area:'Recursos Humanos'},
+    {id:'u3',nom:'Martín Pinedo Vela',email:'martin@talento360.pe',rol:'jefe',area:'Ventas'},
+    {id:'u4',nom:'Sofía Chumbe Tello',email:'sofia@talento360.pe',rol:'jefe',area:'Administración'}];
+  const ET=['Postulado','Evaluación','Entrevista','Finalista','Contratado'];
+  const vacs=[
+    {id:'v1',tit:'Vendedor(a) de tienda',area:'Ventas',jefe:'u3',n:2,est:'Abierta',ap:addD(t,-16),et:[...ET]},
+    {id:'v2',tit:'Asistente contable',area:'Administración',jefe:'u4',n:1,est:'Abierta',ap:addD(t,-11),et:[...ET]},
+    {id:'v3',tit:'Almacenero(a)',area:'Logística',jefe:'u3',n:1,est:'Abierta',ap:addD(t,-8),et:[...ET]},
+    {id:'v4',tit:'Ejecutivo(a) de ventas',area:'Ventas',jefe:'u3',n:1,est:'Abierta',ap:addD(t,-5),et:[...ET]},
+    {id:'v5',tit:'Cajero(a)',area:'Ventas',jefe:'u3',n:1,est:'Cubierta',ap:addD(t,-30),ci:addD(t,-18),et:[...ET]},
+    {id:'v6',tit:'Recepcionista',area:'Administración',jefe:'u4',n:1,est:'Cubierta',ap:addD(t,-26),ci:addD(t,-9),et:[...ET]},
+    {id:'v7',tit:'Auxiliar de limpieza',area:'Administración',jefe:'u4',n:1,est:'Cubierta',ap:addD(t,-14),ci:addD(t,-5),et:[...ET]}];
+  const P=(nom,dni,tel,dist,exp,comp,disp,cert,canal,vac,et,dd,extra={})=>({nom,dni,tel,email:nom.split(' ')[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+'.'+nom.split(' ')[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+'@correo.com',dist,exp,comp,disp,cert,canal,vac,et,f:addD(t,-dd),...extra});
+  const raw=[
+    P('María Torres Shapiama','70452811','965112340','Iquitos',2,['Ventas','Atención al cliente'],'Inmediata',[],'WhatsApp','v1',0,0),
+    P('Jorge Díaz Flores','71230987','943556120','Punchana',1,['Ventas'],'15 días',[],'WhatsApp','v1',0,1),
+    P('Karen Ruiz Tapullima','72981345','951004872','Belén',2,['Ventas','Caja'],'Inmediata',[],'Correo','v1',1,6),
+    P('Pedro Salas Ríos','70118293','965887120','San Juan Bautista',4,['Ventas','Atención al cliente'],'Inmediata',['Excel intermedio'],'WhatsApp','v1',2,9),
+    P('Pedro Salas Ríos','70118293','965887120','San Juan Bautista',4,['Ventas'],'Inmediata',[],'Correo','v1',0,2),
+    P('Rosa Medina Panduro','73345120','942110983','Iquitos',3,['Ventas','Atención al cliente'],'Inmediata',['Atención al cliente – SENATI'],'Web','v1',3,12,{mv:addD(t,-2)}),
+    P('Diego Pinedo Ruiz','74120034','990234511','Punchana',0,['Atención al cliente'],'30 días',[],'Carga masiva','v1',0,3),
+    P('Lucía Del Águila Vásquez','72003418','965230981','Iquitos',5,['Contabilidad','Excel'],'15 días',['Excel avanzado','SIRE – SUNAT'],'LinkedIn','v2',3,9,{mv:addD(t,-3)}),
+    P('Kevin Sangama Pérez','71662390','951662003','Belén',2,['Contabilidad'],'Inmediata',['Concar'],'Correo','v2',2,7),
+    P('Milagros Chumbe Ahuanari','70991256','943771028','San Juan Bautista',1,['Contabilidad','Excel'],'Inmediata',[],'Web','v2',1,5),
+    P('Carla Vásquez Tuesta','73554012','965004561','Iquitos',3,['Contabilidad'],'30 días',['Excel intermedio'],'Carga masiva','v2',0,2),
+    P('Luis Ramos Vela','71889034','942009812','Punchana',3,['Almacén','Inventarios'],'Inmediata',['Montacarga'],'Correo','v3',1,4),
+    P('José Ahuanari Murayari','72441098','990112876','Belén',1,['Almacén'],'Inmediata',[],'WhatsApp','v3',0,1),
+    P('Óscar Tuesta Rengifo','70223419','951882341','San Juan Bautista',6,['Almacén','Inventarios'],'15 días',['Seguridad y salud en el trabajo'],'Carga masiva','v3',2,6),
+    P('Ana Quispe Arévalo','73001276','965334019','Iquitos',4,['Ventas','Negociación'],'Inmediata',['Marketing digital'],'LinkedIn','v4',1,3),
+    P('Brenda Huayunga Pezo','72776510','943220876','Punchana',2,['Ventas','Negociación'],'Inmediata',[],'WhatsApp','v4',0,1),
+    P('Fiorella Ríos Saldaña','71440982','951009234','Iquitos',3,['Ventas'],'15 días',['Excel intermedio'],'Correo','v4',0,0),
+    P('Gabriel Paredes Lozano','70554093','990776512','Belén',1,['Atención al cliente'],'Inmediata',[],'Web','v1',1,5),
+    P('Nadia Panaifo Coral','73228861','965772390','Iquitos',2,['Caja','Atención al cliente'],'Inmediata',[],'WhatsApp','v5',4,26),
+    P('Renzo Tello Mozombite','71990342','942557601','Punchana',1,['Caja'],'15 días',[],'Correo','v5',3,25),
+    P('Elena Flores Gratelly','72115634','951330287','Iquitos',3,['Atención al cliente','Recepción'],'Inmediata',['Inglés intermedio'],'LinkedIn','v6',4,22),
+    P('Wilmer Huaymacari Soria','70887612','990443182','Belén',2,['Limpieza'],'Inmediata',[],'WhatsApp','v7',4,12),
+    P('Sandra Murayari Torres','73665098','943880217','San Juan Bautista',0,['Atención al cliente'],'Inmediata',[],'Carga masiva','v4',0,2),
+    P('Hugo Vela Curitima','71334587','965901243','Iquitos',2,['Almacén'],'30 días',[],'Web','v3',0,3)];
+  const cands=raw.map((c,i)=>{const id='c'+(i+1);const st=vacs.find(v=>v.id===c.vac).et;
+    const hist=[{f:c.f+' 08:'+pad(10+i),t:'Postulación recibida por '+c.canal}];
+    for(let k=1;k<=c.et;k++)hist.push({f:addD(c.f,k*2)+' 10:00',t:'Movido a '+st[k]});
+    return {id,...c,canales:[c.canal],cv:'CV_'+c.nom.split(' ').slice(0,2).join('_')+'.pdf',notas:[],ev:null,hist,cons:true,mv:c.mv||addD(c.f,c.et*2)}});
+  // evaluaciones ya registradas
+  const byN=n=>cands.find(c=>c.nom.startsWith(n));
+  byN('Nadia').ev={s:5,c:'Muy buena actitud y manejo de caja.',by:'u3',f:addD(t,-20)};
+  byN('Elena').ev={s:4,c:'Buen trato y nivel de inglés.',by:'u4',f:addD(t,-11)};
+  byN('Wilmer').ev={s:4,c:'Responsable y puntual.',by:'u4',f:addD(t,-6)};
+  byN('Renzo').ev={s:3,c:'Le falta experiencia en arqueo.',by:'u3',f:addD(t,-20)};
+  const ints=[
+    {id:'i1',c:byN('Pedro').id,d:t,h:'10:00',m:'Presencial',e:'u2'},
+    {id:'i2',c:byN('Kevin').id,d:t,h:'15:30',m:'Videollamada',e:'u1'},
+    {id:'i3',c:byN('Óscar').id,d:addD(t,1),h:'09:00',m:'Presencial',e:'u2'},
+    {id:'i4',c:byN('Ana').id,d:addD(t,2),h:'11:00',m:'Videollamada',e:'u1'},
+    {id:'i5',c:byN('Luis').id,d:addD(t,3),h:'16:00',m:'Presencial',e:'u2'}];
+  return {v:1,co:'Comercial Amazónica S.A.C. – Iquitos',users,vacs,cands,ints,notifs:[
+    {f:addD(t,-1)+' 18:02',canal:'WhatsApp y correo',para:'Pedro Salas Ríos',t:'Recordatorio: entrevista mañana a las 10:00.'},
+    {f:addD(t,-2)+' 09:15',canal:'Correo',para:'Martín Pinedo Vela',t:'Rosa Medina Panduro pasó a Finalista. Pendiente su evaluación.'}],seq:100};
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===1)return o}}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+const nid=p=>p+(++S.seq);
+const U=id=>S.users.find(u=>u.id===id)||{nom:'—'};
+const V=id=>S.vacs.find(v=>v.id===id)||{tit:'—',et:['Postulado']};
+const C=id=>S.cands.find(c=>c.id===id);
+const ROL={admin:'Administrador(a) de RR. HH.',analista:'Analista de selección',jefe:'Jefe(a) de área'};
+const finIdx=v=>{const i=v.et.indexOf('Finalista');return i>=0?i:Math.max(0,v.et.length-2)};
+
+/* ---------- utilidades UI ---------- */
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3400)}
+function modal(html,onMount){const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="md" role="dialog" aria-modal="true">'+html+'</div>';
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.remove()});document.body.append(o);onMount&&onMount(o.firstChild,()=>o.remove());const f=o.querySelector('input,select,textarea');f&&f.focus()}
+function notify(canal,para,t){S.notifs.unshift({f:now(),canal,para,t});badge()}
+function badge(){const n=S.notifs.filter(x=>!x.r).length;const b=$('#bn');b.hidden=!n;b.textContent=n}
+function log(c,t){c.hist.push({f:now(),t:t+' ('+me.nom.split(' ')[0]+')'})}
+
+/* ---------- duplicados ---------- */
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+function dups(){const out=[];const L=S.cands;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];
+  if((a.dni&&a.dni===b.dni)||(a.email&&norm(a.email)===norm(b.email))||(a.tel&&a.tel===b.tel)||norm(a.nom)===norm(b.nom))out.push([a,b])}return out}
+function merge(aId,bId){const a=C(aId),b=C(bId);if(!a||!b)return;
+  a.canales=[...new Set([...a.canales,...b.canales])];a.comp=[...new Set([...a.comp,...b.comp])];a.cert=[...new Set([...a.cert,...b.cert])];
+  a.exp=Math.max(a.exp,b.exp);if(b.et>a.et&&b.vac===a.vac){a.et=b.et}a.notas=[...a.notas,...b.notas];
+  log(a,'Registros unificados: se integró la postulación recibida por '+b.canal);
+  S.ints.forEach(i=>{if(i.c===b.id)i.c=a.id});S.cands=S.cands.filter(c=>c!==b);save();toast('Registros unificados: '+a.nom);render()}
+
+/* ---------- navegación ---------- */
+const IC={panel:'<path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/>',recep:'<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/>',
+ cand:'<path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h7v-2.5c0-.9.4-2 1.6-2.9A11 11 0 0 0 8 13zm8 0c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/>',
+ seg:'<path d="M3 3h5v18H3zm6.5 0h5v12h-5zM16 3h5v7h-5z"/>',ent:'<path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14z"/>',
+ rep:'<path d="M5 9h3v11H5zm5.5-5h3v16h-3zM16 13h3v7h-3z"/>',roles:'<path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z"/>',fin:'<path d="m12 17.3 6.2 3.7-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7 2 9.3l5.4 4.7-1.6 7z"/>'};
+const VIEWS={panel:'Panel principal',recep:'Recepción multicanal',cand:'Base de candidatos',seg:'Vacantes y seguimiento',ent:'Entrevistas',rep:'Reportes',roles:'Roles y permisos',fin:'Finalistas por evaluar'};
+const ACC={admin:['panel','recep','cand','seg','ent','rep','roles'],analista:['panel','recep','cand','seg','ent','rep'],jefe:['fin','ent']};
+function go(v){view=v;$('#side').classList.remove('open');render();window.scrollTo(0,0)}
+function render(){
+  if(!me)return;
+  $('#nav').innerHTML=ACC[me.rol].map(k=>`<button data-go="${k}" aria-current="${k===view}"><svg viewBox="0 0 24 24" fill="currentColor">${IC[k]}</svg>${VIEWS[k]}</button>`).join('');
+  $('#ttl').textContent=VIEWS[view];badge();
+  const f={panel:vPanel,recep:vRecep,cand:vCand,seg:vSeg,ent:vEnt,rep:vRep,roles:vRoles,fin:vFin}[view];
+  $('#view').innerHTML=f();save();
+}
+
+/* ---------- 1. Panel ---------- */
+function vPanel(){
+  const t=today();const open=S.vacs.filter(v=>v.est==='Abierta');
+  const act=S.cands.filter(c=>V(c.vac).est==='Abierta');
+  const wk=S.ints.filter(i=>i.d>=t&&i.d<=addD(t,6));
+  const fins=act.filter(c=>c.et===finIdx(V(c.vac))&&!c.ev);
+  const old=fins.filter(c=>diff(c.mv,t)>=1);
+  const hoy=S.ints.filter(i=>i.d===t);
+  const D=dups();const nuevos=S.cands.filter(c=>c.f===t);
+  const cub=S.vacs.filter(v=>v.est==='Cubierta'&&v.ci&&diff(v.ci,t)<=7);
+  const al=[];
+  if(old.length)al.push(`<div class="al r"><span>⚠ ${old.length} finalista(s) sin calificar por el área solicitante (más de 24 h)</span><button data-go="seg">Ver</button></div>`);
+  if(hoy.length)al.push(`<div class="al y"><span>⏰ Recordatorio: ${hoy.length} entrevista(s) programada(s) para hoy</span><button data-go="ent">Ver agenda</button></div>`);
+  if(D.length)al.push(`<div class="al y"><span>ℹ ${D.length} posible(s) candidato(s) duplicado(s) por revisar</span><button data-go="cand">Revisar</button></div>`);
+  if(nuevos.length)al.push(`<div class="al b"><span>📥 ${nuevos.length} postulación(es) nueva(s) hoy</span><button data-go="recep">Abrir bandeja</button></div>`);
+  cub.forEach(v=>al.push(`<div class="al g"><span>✔ Vacante «${esc(v.tit)}» cubierta en ${diff(v.ap,v.ci)} días</span></div>`));
+  const k=[[open.length,'Vacantes abiertas'],[act.length,'Candidatos activos'],[wk.length,'Entrevistas esta semana'],[open.filter(v=>S.cands.some(c=>c.vac===v.id&&c.et>0)).length,'Procesos en curso']];
+  const prox=S.ints.filter(i=>i.d>=t).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)).slice(0,5);
+  return `<p class="demo">Hola, ${esc(me.nom.split(' ')[0])}. Empresa de ejemplo: ${esc(S.co)} (datos ficticios para la demostración).</p>
+  <div class="grid g4">${k.map(x=>`<div class="card kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h3>Alertas y recordatorios</h3>${al.join('')||'<div class="empty">Sin alertas pendientes.</div>'}</div>
+   <div class="card"><h3>Próximas entrevistas <button class="x" data-go="ent" style="min-height:32px;padding:4px 10px">Agenda</button></h3>
+   ${prox.map(i=>{const c=C(i.c);return c?`<div class="row sb" style="border-bottom:1px solid var(--line);padding:7px 0"><span><b>${esc(c.nom)}</b><br><span class="sm mute">${esc(V(c.vac).tit)} · ${esc(i.m)}</span></span><span class="chip">${fmt(i.d)} ${esc(i.h)}</span></div>`:''}).join('')||'<div class="empty">No hay entrevistas próximas.</div>'}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Vacantes abiertas</h3><div class="scroll"><table class="stack"><thead><tr><th>Vacante</th><th>Área</th><th>Postulantes</th><th>Avance</th><th>Días abierta</th></tr></thead><tbody>
+  ${open.map(v=>{const cs=S.cands.filter(c=>c.vac===v.id);const max=Math.max(0,...cs.map(c=>c.et));return `<tr class="click" data-vac="${v.id}"><td><b>${esc(v.tit)}</b></td><td>${esc(v.area)}</td><td>${cs.length}</td><td>${esc(v.et[max])}</td><td>${diff(v.ap,t)}</td></tr>`}).join('')}
+  </tbody></table></div></div>`}
+
+/* ---------- 2. Recepción ---------- */
+const POOL=[['Cinthia Rengifo Lomas','Ventas'],['Alonso Mori Pacaya','Almacén'],['Patricia Lozano Upiachihua','Contabilidad'],['Iván Flores Manihuari','Ventas'],['Rocío Tamani Pinedo','Atención al cliente'],['Héctor Saldaña Ruiz','Almacén'],['Yessica Ochoa Vásquez','Contabilidad'],['Jhon Rojas Panduro','Ventas']];
+function newCand(o){const v=V(o.vac);const c={id:nid('c'),nom:o.nom,dni:o.dni||String(70000000+Math.floor(Math.random()*4e6)),tel:o.tel||('9'+Math.floor(10000000+Math.random()*89999999)),
+  email:o.email||'',dist:o.dist||'Iquitos',exp:+o.exp||0,comp:o.comp||[],disp:o.disp||'Inmediata',cert:o.cert||[],canal:o.canal,canales:[o.canal],vac:o.vac,et:0,f:today(),mv:today(),cv:o.cv||'',notas:[],ev:null,hist:[{f:now(),t:'Postulación recibida por '+o.canal}],cons:o.cons!==false};
+  S.cands.push(c);notify(o.canal==='Correo'?'Correo':o.canal==='WhatsApp'?'WhatsApp':'Correo',c.nom,'Confirmación automática: recibimos tu postulación a «'+v.tit+'».');
+  const d=dups().find(p=>p.includes(c));return {c,dup:!!d}}
+function simulate(canal){const open=S.vacs.filter(v=>v.est==='Abierta');const p=POOL[Math.floor(Math.random()*POOL.length)];
+  const vac=open.find(v=>v.tit.toLowerCase().includes(p[1]==='Contabilidad'?'contable':p[1]==='Almacén'?'almac':'vent'))||open[0];
+  const r=newCand({nom:p[0],canal,vac:vac.id,exp:Math.floor(Math.random()*5),comp:[p[1]],disp:['Inmediata','15 días','30 días'][Math.floor(Math.random()*3)],
+    dist:['Iquitos','Punchana','Belén','San Juan Bautista'][Math.floor(Math.random()*4)],cv:'CV_'+p[0].split(' ').slice(0,2).join('_')+'.pdf'});
+  r.c.email=norm(p[0]).split(' ').slice(0,2).join('.')+'@correo.com';save();
+  toast((r.dup?'⚠ Posible duplicado detectado. ':'')+'Nueva postulación por '+canal+': '+r.c.nom);render()}
+function vRecep(){
+  const L=[...S.cands].sort((a,b)=>(b.hist[0]?.f||'').localeCompare(a.hist[0]?.f||'')).slice(0,14);
+  const cnt=c=>S.cands.filter(x=>x.canales.includes(c)).length;
+  return `<p class="demo">Modo demostración: la llegada de mensajes de WhatsApp y de correos se simula; la carga masiva y el enlace de postulación funcionan de verdad.</p>
+  <div class="grid g4">${['WhatsApp','Correo','Web','Carga masiva'].map(c=>`<div class="card kpi"><b style="color:${CANAL[c]}">${cnt(c)}</b><span>Recibidos por ${c==='Web'?'enlace web':c.toLowerCase()}</span></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Recibir postulaciones</h3>
+   <div class="row">
+    <button style="background:var(--wa);color:#fff" data-sim="WhatsApp">Simular mensaje de WhatsApp</button>
+    <button style="background:var(--blu);color:#fff" data-sim="Correo">Simular correo con CV</button>
+    <label class="p" style="background:var(--pur);color:#fff;border-radius:9px;padding:9px 14px;font-weight:600;cursor:pointer">⬆ Subir CV en lote<input type="file" id="bulk" multiple accept=".pdf,.doc,.docx" hidden></label>
+    <button class="d" id="link">+ Enlace de postulación</button>
+   </div></div>
+  <div class="card" style="margin-top:16px"><h3>Bandeja de entrada <span class="sm mute">Últimas ${L.length}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Canal</th><th>Postulante</th><th>Vacante</th><th>Recibido</th><th>Etapa</th></tr></thead><tbody>
+  ${L.map(c=>`<tr class="click" data-c="${c.id}"><td>${c.canales.map(tagC).join(' ')}</td><td><b>${esc(c.nom)}</b><br><span class="sm mute">${esc(c.cv||'Sin CV adjunto')}</span></td><td>${esc(V(c.vac).tit)}</td><td>${esc(c.hist[0]?.f||c.f)}</td><td>${esc(V(c.vac).et[c.et])}</td></tr>`).join('')}
+  </tbody></table></div></div>`}
+function bulkFiles(files){const open=S.vacs.filter(v=>v.est==='Abierta');
+  modal(`<h2>Carga masiva de CV</h2><p class="mute sm" style="margin:0">${files.length} archivo(s) seleccionado(s). El nombre de cada archivo se usa como nombre del postulante; luego puedes completar sus datos en su ficha.</p>
+  <label>Vacante<select id="bv">${open.map(v=>`<option value="${v.id}">${esc(v.tit)}</option>`).join('')}</select></label>
+  <div class="sm" style="max-height:160px;overflow:auto">${files.map(f=>'• '+esc(f.name)).join('<br>')}</div>
+  <div class="row"><button class="p" id="bok">Importar</button><button class="x" data-close>Cancelar</button></div>`,(m,close)=>{
+   m.querySelector('#bok').onclick=()=>{let d=0;const vac=m.querySelector('#bv').value;
+    files.forEach(f=>{const n=f.name.replace(/\.[^.]+$/,'').replace(/^(cv|curriculum|curr[ií]culum)[\s_-]*/i,'').replace(/[_-]+/g,' ').trim()||'Postulante sin nombre';
+      const nom=n.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');if(newCand({nom,canal:'Carga masiva',vac,cv:f.name}).dup)d++});
+    close();save();toast(files.length+' CV importados'+(d?' · '+d+' posible(s) duplicado(s)':''));render()}})}
+function applyForm(){const open=S.vacs.filter(v=>v.est==='Abierta');
+  modal(`<div class="row sb"><h2>Postula a Comercial Amazónica</h2><span class="chip">Vista del postulante</span></div>
+  <p class="sm mute" style="margin:0">Este es el formulario que se comparte por WhatsApp, redes o la página web.</p>
+  <form id="af" style="display:grid;gap:10px">
+  <label>Vacante<select name="vac">${open.map(v=>`<option value="${v.id}">${esc(v.tit)}</option>`).join('')}</select></label>
+  <label>Nombres y apellidos<input name="nom" required></label>
+  <div class="two"><label>DNI<input name="dni" required pattern="[0-9]{8}" inputmode="numeric" maxlength="8"></label><label>Celular<input name="tel" required pattern="9[0-9]{8}" inputmode="numeric" maxlength="9"></label></div>
+  <div class="two"><label>Correo<input name="email" type="email" required></label><label>Distrito<select name="dist"><option>Iquitos</option><option>Punchana</option><option>Belén</option><option>San Juan Bautista</option></select></label></div>
+  <div class="two"><label>Años de experiencia<input name="exp" type="number" min="0" max="40" value="0"></label><label>Disponibilidad<select name="disp"><option>Inmediata</option><option>15 días</option><option>30 días</option></select></label></div>
+  <label>Competencias (separadas por coma)<input name="comp" placeholder="Ventas, Atención al cliente"></label>
+  <label>CV<input name="cv" type="file" accept=".pdf,.doc,.docx"></label>
+  <label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink)"><input type="checkbox" name="cons" required style="width:auto;margin-top:4px"> Autorizo el tratamiento de mis datos personales para este proceso de selección, según la Ley N.° 29733.</label>
+  <div class="row"><button class="p">Enviar postulación</button><button class="x" type="button" data-close>Cancelar</button></div></form>`,(m,close)=>{
+   m.querySelector('#af').onsubmit=e=>{e.preventDefault();const F=new FormData(e.target);const file=F.get('cv');
+    const r=newCand({nom:F.get('nom').trim(),dni:F.get('dni'),tel:F.get('tel'),email:F.get('email'),dist:F.get('dist'),exp:F.get('exp'),disp:F.get('disp'),comp:String(F.get('comp')).split(',').map(s=>s.trim()).filter(Boolean),canal:'Web',vac:F.get('vac'),cv:file&&file.name||''});
+    close();save();toast((r.dup?'⚠ Ya existe un registro similar. ':'')+'Postulación recibida: '+r.c.nom);render()}})}
+
+/* ---------- 3. Candidatos ---------- */
+function vCand(){const f=sel.f;const D=dups();const dupIds=new Set(D.flat().map(c=>c.id));
+  const comps=[...new Set(S.cands.flatMap(c=>c.comp))].sort();const certs=[...new Set(S.cands.flatMap(c=>c.cert))].sort();
+  let L=S.cands.filter(c=>{if(f.q){const q=norm(f.q);if(!norm(c.nom).includes(q)&&!c.dni.includes(q))return false}
+   if(f.exp&&c.exp<+f.exp)return false;if(f.comp&&!c.comp.includes(f.comp))return false;if(f.disp&&c.disp!==f.disp)return false;
+   if(f.cert==='__si'&&!c.cert.length)return false;if(f.cert&&f.cert!=='__si'&&!c.cert.includes(f.cert))return false;if(f.vac&&c.vac!==f.vac)return false;return true});
+  return `${D.length?`<div class="card" style="margin-bottom:16px"><h3>Posibles duplicados (${D.length})</h3>${D.map(([a,b])=>`<div class="al y"><span>⚠ «${esc(a.nom)}» (${esc(a.canal)}) y «${esc(b.nom)}» (${esc(b.canal)}) · mismo ${a.dni===b.dni?'DNI':a.tel===b.tel?'celular':norm(a.email)===norm(b.email)?'correo':'nombre'}</span><button class="p" data-merge="${a.id},${b.id}">Unificar</button></div>`).join('')}</div>`:''}
+  <div class="card"><div class="filters">
+   <label>Buscar<input id="fq" placeholder="Nombre o DNI" value="${esc(f.q||'')}"></label>
+   <label>Experiencia mínima<select data-f="exp"><option value="">Cualquiera</option>${[1,2,3,4,5].map(n=>`<option ${f.exp==n?'selected':''} value="${n}">${n}+ años</option>`).join('')}</select></label>
+   <label>Competencia<select data-f="comp"><option value="">Todas</option>${comps.map(c=>`<option ${f.comp===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+   <label>Disponibilidad<select data-f="disp"><option value="">Todas</option>${['Inmediata','15 días','30 días'].map(c=>`<option ${f.disp===c?'selected':''}>${c}</option>`).join('')}</select></label>
+   <label>Certificaciones<select data-f="cert"><option value="">Todas</option><option value="__si" ${f.cert==='__si'?'selected':''}>Con alguna certificación</option>${certs.map(c=>`<option ${f.cert===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+   <label>Vacante<select data-f="vac"><option value="">Todas</option>${S.vacs.map(v=>`<option ${f.vac===v.id?'selected':''} value="${v.id}">${esc(v.tit)}</option>`).join('')}</select></label>
+  </div>
+  <div class="row sb" style="margin-bottom:6px"><span class="sm mute">${L.length} de ${S.cands.length} candidatos</span>${Object.values(f).some(Boolean)?'<button class="x" id="fclr" style="min-height:32px;padding:4px 10px">Limpiar filtros</button>':''}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Candidato</th><th>Vacante / etapa</th><th>Exp.</th><th>Competencias</th><th>Disponibilidad</th><th>Canal</th></tr></thead><tbody>
+  ${L.map(c=>`<tr class="click ${dupIds.has(c.id)?'dup':''}" data-c="${c.id}"><td><b>${esc(c.nom)}</b><br><span class="sm mute">DNI ${esc(c.dni)} · ${esc(c.dist)}</span></td><td>${esc(V(c.vac).tit)}<br><span class="sm mute">${esc(V(c.vac).et[c.et])}</span></td><td>${anos(c.exp)}</td><td>${c.comp.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${c.cert.map(x=>`<span class="chip" style="background:light-dark(#fff4d6,#3a3014)">🎓 ${esc(x)}</span>`).join('')}</td><td>${esc(c.disp)}</td><td>${c.canales.map(tagC).join(' ')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ningún candidato cumple los filtros.</td></tr>'}
+  </tbody></table></div></div>`}
+
+/* ---------- ficha de candidato ---------- */
+function ficha(id){const c=C(id);if(!c)return;const v=V(c.vac);document.querySelector('.dr')?.remove();
+  const d=document.createElement('div');d.className='dr';d.setAttribute('role','dialog');
+  const ints=S.ints.filter(i=>i.c===c.id);const canEdit=me.rol!=='jefe';
+  d.innerHTML=`<div class="row sb"><h2 style="font-size:22px">${esc(c.nom)}</h2><button class="x" data-x aria-label="Cerrar">✕</button></div>
+  <div class="row">${c.canales.map(tagC).join('')}<span class="chip">${esc(v.tit)}</span><span class="chip" style="background:${STC[c.et%STC.length]};color:#fff">${esc(v.et[c.et])}</span></div>
+  <div class="card" style="padding:12px"><div class="grid g2" style="gap:6px 14px;font-size:14px">
+   <div><span class="mute sm">DNI</span><br>${esc(c.dni)}</div><div><span class="mute sm">Celular</span><br>${esc(c.tel)}</div>
+   <div><span class="mute sm">Correo</span><br>${esc(c.email||'—')}</div><div><span class="mute sm">Distrito</span><br>${esc(c.dist)}</div>
+   <div><span class="mute sm">Experiencia</span><br>${anos(c.exp)}</div><div><span class="mute sm">Disponibilidad</span><br>${esc(c.disp)}</div>
+   <div style="grid-column:1/-1"><span class="mute sm">Competencias y certificaciones</span><br>${c.comp.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${c.cert.map(x=>`<span class="chip">🎓 ${esc(x)}</span>`).join('')||''}</div>
+   <div style="grid-column:1/-1"><span class="mute sm">CV adjunto</span><br>📄 ${esc(c.cv||'Sin archivo')}</div>
+   <div style="grid-column:1/-1" class="sm mute">${c.cons?'✔ Consentimiento de datos personales registrado (Ley N.° 29733)':'Consentimiento pendiente'}</div></div></div>
+  ${canEdit?`<div class="row"><label style="flex:1;font-size:13px;color:var(--mute)">Mover a etapa<select id="dEt">${v.et.map((e,i)=>`<option value="${i}" ${i===c.et?'selected':''}>${esc(e)}</option>`).join('')}</select></label>
+   <button class="p" id="dInt" style="align-self:end">Programar entrevista</button></div>`:''}
+  ${c.ev?`<div class="al g"><span>Evaluación del área: ${'★'.repeat(c.ev.s)}${'☆'.repeat(5-c.ev.s)} — «${esc(c.ev.c)}» (${esc(U(c.ev.by).nom)})</span></div>`:''}
+  ${ints.length?`<div><b>Entrevistas</b>${ints.map(i=>`<div class="sm">📅 ${fmt(i.d)} ${esc(i.h)} · ${esc(i.m)} · ${esc(U(i.e).nom)}</div>`).join('')}</div>`:''}
+  <div><b>Notas internas</b>${c.notas.map(n=>`<div class="sm" style="border-bottom:1px solid var(--line);padding:5px 0">${esc(n.t)} <span class="mute">— ${esc(n.by)}, ${esc(n.f)}</span></div>`).join('')||'<div class="sm mute">Sin notas.</div>'}
+   <form id="dN" class="row" style="margin-top:8px"><input name="t" placeholder="Agregar una nota…" style="flex:1" required><button class="d">Guardar</button></form></div>
+  <div><b>Historial</b><div class="hist" style="margin-top:6px">${[...c.hist].reverse().map(h=>`<div><span class="mute">${esc(h.f)}</span><br>${esc(h.t)}</div>`).join('')}</div></div>`;
+  document.body.append(d);
+  d.querySelector('[data-x]').onclick=()=>d.remove();
+  d.querySelector('#dEt')&&(d.querySelector('#dEt').onchange=e=>{moveC(c.id,+e.target.value);ficha(c.id)});
+  d.querySelector('#dInt')&&(d.querySelector('#dInt').onclick=()=>schedule(c.id));
+  d.querySelector('#dN').onsubmit=e=>{e.preventDefault();c.notas.push({t:e.target.t.value,by:me.nom.split(' ')[0],f:now()});save();ficha(c.id)};
+}
+function moveC(id,to){const c=C(id);const v=V(c.vac);if(c.et===to)return;c.et=to;c.mv=today();log(c,'Movido a '+v.et[to]);
+  if(to===finIdx(v)){const j=U(v.jefe);notify('Correo',j.nom,c.nom+' pasó a Finalista en «'+v.tit+'». Pendiente su evaluación.')}
+  if(to===v.et.length-1){notify('WhatsApp y correo',c.nom,'¡Felicitaciones! Has sido seleccionado(a) para el puesto de '+v.tit+'.');
+    const hired=S.cands.filter(x=>x.vac===v.id&&x.et===v.et.length-1).length;
+    if(hired>=v.n&&v.est==='Abierta'){v.est='Cubierta';v.ci=today();toast('✔ Vacante «'+v.tit+'» cubierta en '+diff(v.ap,v.ci)+' días');save();render();return}}
+  toast(c.nom+' → '+v.et[to]);save();render()}
+
+/* ---------- 4. Seguimiento (kanban) ---------- */
+function vSeg(){const vs=S.vacs;if(!sel.vac||!vs.find(v=>v.id===sel.vac))sel.vac=(vs.find(v=>v.est==='Abierta')||vs[0]).id;const v=V(sel.vac);
+  const cs=S.cands.filter(c=>c.vac===v.id);
+  return `<div class="row sb" style="margin-bottom:14px"><div class="row" style="flex:1"><select id="sv" style="max-width:360px">${vs.map(x=>`<option value="${x.id}" ${x.id===v.id?'selected':''}>${esc(x.tit)} ${x.est==='Cubierta'?'(cubierta)':''}</option>`).join('')}</select>
+   <span class="chip">${esc(v.area)}</span><span class="chip">Jefe: ${esc(U(v.jefe).nom)}</span><span class="chip">${v.est==='Cubierta'?'Cubierta en '+diff(v.ap,v.ci)+' días':diff(v.ap,today())+' días abierta'}</span></div>
+   <div class="row"><button class="x" id="edEt">✎ Editar etapas</button><button class="p" id="nVac">+ Nueva vacante</button></div></div>
+  <p class="demo">Arrastra las tarjetas entre columnas o usa el selector de cada tarjeta.</p>
+  <div class="kb">${v.et.map((e,i)=>{const L=cs.filter(c=>c.et===i);return `<div class="col" data-col="${i}"><h4 style="background:${STC[i%STC.length]}">${esc(e)}<span>${L.length}</span></h4>
+   ${L.map(c=>`<div class="kc" draggable="true" data-k="${c.id}"><b data-c="${c.id}" style="cursor:pointer">${esc(c.nom)}</b><span class="sm mute">${anos(c.exp)} · ${esc(c.disp)}</span>
+   ${c.ev?`<div class="sm" style="color:#d49a00">${'★'.repeat(c.ev.s)}${'☆'.repeat(5-c.ev.s)} <span class="mute">área</span></div>`:i===finIdx(v)?'<div class="sm" style="color:var(--red)">Sin calificar por el área</div>':''}
+   ${S.ints.some(x=>x.c===c.id&&x.d>=today())?`<div class="sm">📅 ${S.ints.filter(x=>x.c===c.id&&x.d>=today()).map(x=>fmt(x.d)+' '+esc(x.h)).join(', ')}</div>`:''}
+   <select data-mv="${c.id}" aria-label="Mover">${v.et.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${j===i?'Etapa: ':'Mover a '}${esc(x)}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`}
+function editStages(){const v=V(sel.vac);
+  modal(`<h2>Etapas de «${esc(v.tit)}»</h2><p class="sm mute" style="margin:0">Adapta el proceso a cada puesto. Si eliminas una etapa, sus candidatos pasan a la etapa anterior.</p>
+  <div id="stl" style="display:grid;gap:8px"></div><button class="x" id="stAdd">+ Agregar etapa</button>
+  <div class="row"><button class="p" id="stOk">Guardar</button><button class="x" data-close>Cancelar</button></div>`,(m,close)=>{
+   let et=v.et.map((n,i)=>({n,o:i}));
+   const draw=()=>{m.querySelector('#stl').innerHTML=et.map((s,i)=>`<div class="row"><input value="${esc(s.n)}" data-i="${i}" style="flex:1"><button class="x" data-up="${i}" ${i?'':'disabled'} aria-label="Subir">↑</button><button class="x" data-del="${i}" ${et.length>2?'':'disabled'} aria-label="Eliminar">✕</button></div>`).join('')};draw();
+   m.addEventListener('input',e=>{if(e.target.dataset.i)et[+e.target.dataset.i].n=e.target.value});
+   m.addEventListener('click',e=>{const u=e.target.dataset.up,dl=e.target.dataset.del;
+     if(u){const i=+u;[et[i-1],et[i]]=[et[i],et[i-1]];draw()}if(dl){et.splice(+dl,1);draw()}if(e.target.id==='stAdd'){et.splice(et.length-1,0,{n:'Nueva etapa',o:-1});draw()}});
+   m.querySelector('#stOk').onclick=()=>{const map={};et.forEach((s,i)=>{if(s.o>=0)map[s.o]=i});
+     S.cands.filter(c=>c.vac===v.id).forEach(c=>{let o=c.et;while(o>=0&&map[o]===undefined)o--;c.et=o>=0?map[o]:0});
+     v.et=et.map(s=>s.n.trim()||'Etapa');close();save();toast('Etapas actualizadas');render()}})}
+function newVac(){const jefes=S.users.filter(u=>u.rol==='jefe');
+  modal(`<h2>Nueva vacante</h2><form id="vf" style="display:grid;gap:10px">
+  <label>Puesto<input name="tit" required placeholder="Ej.: Supervisor(a) de tienda"></label>
+  <div class="two"><label>Área<input name="area" required value="Ventas"></label><label>N.° de plazas<input name="n" type="number" min="1" value="1"></label></div>
+  <label>Jefe(a) que evalúa a los finalistas<select name="jefe">${jefes.map(j=>`<option value="${j.id}">${esc(j.nom)} – ${esc(j.area)}</option>`).join('')}</select></label>
+  <label>Etapas<input name="et" value="Postulado, Evaluación, Entrevista, Finalista, Contratado"></label>
+  <div class="row"><button class="p">Crear y publicar</button><button class="x" type="button" data-close>Cancelar</button></div></form>`,(m,close)=>{
+  m.querySelector('#vf').onsubmit=e=>{e.preventDefault();const F=new FormData(e.target);const et=String(F.get('et')).split(',').map(s=>s.trim()).filter(Boolean);
+   const v={id:nid('v'),tit:F.get('tit').trim(),area:F.get('area').trim(),jefe:F.get('jefe'),n:+F.get('n')||1,est:'Abierta',ap:today(),et:et.length>1?et:['Postulado','Contratado']};
+   S.vacs.unshift(v);sel.vac=v.id;close();save();toast('Vacante creada. El enlace de postulación ya la incluye.');render()}})}
+
+/* ---------- 5. Entrevistas ---------- */
+function weekStart(off){const d=new Date();const wd=(d.getDay()+6)%7;return addD(today(),-wd+off*7)}
+function vEnt(){const ws=weekStart(sel.week);const days=[0,1,2,3,4,5].map(i=>addD(ws,i));
+  let L=S.ints;if(me.rol==='jefe')L=L.filter(i=>{const c=C(i.c);return c&&V(c.vac).jefe===me.id});
+  return `<div class="row sb" style="margin-bottom:14px"><div class="row"><button class="x" id="wPrev" aria-label="Semana anterior">←</button><b>Semana del ${fmt(days[0])} al ${fmt(days[5])}</b><button class="x" id="wNext" aria-label="Semana siguiente">→</button>${sel.week?'<button class="x" id="wNow">Hoy</button>':''}</div>
+   ${me.rol!=='jefe'?'<button class="p" id="nInt">+ Programar entrevista</button>':''}</div>
+  <div class="cal">${days.map(d=>{const E=L.filter(i=>i.d===d).sort((a,b)=>a.h.localeCompare(b.h));return `<div class="day ${d===today()?'today':''}"><h4>${fmt(d)}</h4>${E.map(i=>{const c=C(i.c);return c?`<div class="ev" data-c="${c.id}">${esc(i.h)} ${esc(c.nom.split(' ').slice(0,2).join(' '))}<br><span style="opacity:.85">${esc(V(c.vac).tit)} · ${esc(i.m)}</span></div>`:''}).join('')}</div>`}).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Notificaciones automáticas</h3><p class="sm mute" style="margin:0 0 8px">Al programar una entrevista, el candidato recibe la cita por correo y WhatsApp, y 24 horas antes se le envía un recordatorio (simulado en esta demo).</p>
+  ${S.notifs.filter(n=>/entrevista/i.test(n.t)).slice(0,5).map(n=>`<div class="al g"><span>✉ ${esc(n.para)}: ${esc(n.t)}</span><span class="sm mute">${esc(n.f)}</span></div>`).join('')||'<div class="empty">Aún no hay notificaciones de entrevistas.</div>'}</div>`}
+function schedule(cid){const act=S.cands.filter(c=>V(c.vac).est==='Abierta');const ents=S.users.filter(u=>u.rol!=='jefe'||true);
+  modal(`<h2>Programar entrevista</h2><form id="if" style="display:grid;gap:10px">
+  <label>Candidato<select name="c">${act.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.nom)} – ${esc(V(c.vac).tit)}</option>`).join('')}</select></label>
+  <div class="two"><label>Fecha<input name="d" type="date" required value="${addD(today(),1)}" min="${today()}"></label><label>Hora<input name="h" type="time" required value="10:00"></label></div>
+  <div class="two"><label>Modalidad<select name="m"><option>Presencial</option><option>Videollamada</option><option>Llamada</option></select></label>
+  <label>Entrevistador(a)<select name="e">${ents.map(u=>`<option value="${u.id}" ${u.id===me.id?'selected':''}>${esc(u.nom)}</option>`).join('')}</select></label></div>
+  <label style="display:flex;gap:8px;color:var(--ink)"><input type="checkbox" name="n" checked style="width:auto"> Notificar al candidato por correo y WhatsApp</label>
+  <div class="row"><button class="p">Programar</button><button class="x" type="button" data-close>Cancelar</button></div></form>`,(m,close)=>{
+  m.querySelector('#if').onsubmit=e=>{e.preventDefault();const F=new FormData(e.target);const i={id:nid('i'),c:F.get('c'),d:F.get('d'),h:F.get('h'),m:F.get('m'),e:F.get('e')};
+   const clash=S.ints.find(x=>x.d===i.d&&x.h===i.h&&x.e===i.e);if(clash){toast('⚠ El entrevistador ya tiene una entrevista a esa hora.');return}
+   S.ints.push(i);const c=C(i.c);const v=V(c.vac);const ei=v.et.indexOf('Entrevista');if(ei>=0&&c.et<ei){c.et=ei;c.mv=today()}
+   log(c,'Entrevista programada para el '+fmt(i.d)+' a las '+i.h);
+   if(F.get('n')){notify('WhatsApp y correo',c.nom,'Te esperamos en tu entrevista para '+v.tit+' el '+fmt(i.d)+' a las '+i.h+' ('+i.m+').')}
+   close();save();toast('Entrevista programada'+(F.get('n')?' · notificación enviada':''));document.querySelector('.dr')?.remove();render()}})}
+
+/* ---------- 6. Reportes ---------- */
+function vRep(){const cub=S.vacs.filter(v=>v.est==='Cubierta'&&v.ci);const avg=cub.length?Math.round(cub.reduce((s,v)=>s+diff(v.ap,v.ci),0)/cub.length):0;
+  const ch=['WhatsApp','Correo','Web','Carga masiva','LinkedIn'].map(c=>[c,S.cands.filter(x=>x.canales.includes(c)).length]);const mx=Math.max(1,...ch.map(x=>x[1]));
+  const fun=['Postulado','Evaluación','Entrevista','Finalista','Contratado'].map((e,i)=>[e,S.cands.filter(c=>c.et>=i).length]);const mf=Math.max(1,fun[0][1]);
+  const evs=S.cands.filter(c=>c.ev);const ok=S.cands.filter(c=>c.et===V(c.vac).et.length-1);
+  return `<div class="row sb" style="margin-bottom:14px"><p class="demo" style="margin:0">Indicadores calculados con los datos de la demostración.</p><button class="p" id="xls">⬇ Exportar a Excel</button></div>
+  <div class="grid g4"><div class="card kpi"><b>${avg} días</b><span>Tiempo promedio de cobertura</span></div><div class="card kpi"><b>${S.cands.length}</b><span>Postulantes registrados</span></div>
+  <div class="card kpi"><b>${ok.length}</b><span>Contrataciones</span></div><div class="card kpi"><b>${evs.length?(evs.reduce((s,c)=>s+c.ev.s,0)/evs.length).toFixed(1):'–'}</b><span>Calificación promedio del área (1–5)</span></div></div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h3>Postulantes por canal</h3>${ch.map(([c,n])=>`<div class="bl"><span>${c}</span><div class="tr"><div class="bar" style="width:${n/mx*100}%;background:${CANAL[c]}"></div></div><b>${n}</b></div>`).join('')}</div>
+   <div class="card"><h3>Embudo de selección</h3>${fun.map(([e,n],i)=>`<div class="bl"><span>${e}</span><div class="tr"><div class="bar" style="width:${n/mf*100}%;background:${STC[i]}"></div></div><b>${n}</b></div>`).join('')}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Tiempo de cobertura por vacante</h3><div class="scroll"><table class="stack"><thead><tr><th>Vacante</th><th>Área</th><th>Apertura</th><th>Estado</th><th>Días</th><th>Postulantes</th></tr></thead><tbody>
+  ${S.vacs.map(v=>`<tr><td><b>${esc(v.tit)}</b></td><td>${esc(v.area)}</td><td>${fmt(v.ap)}</td><td>${v.est==='Cubierta'?'<span class="tag" style="background:var(--grn)">Cubierta</span>':'<span class="tag" style="background:var(--yel)">Abierta</span>'}</td><td>${v.est==='Cubierta'?diff(v.ap,v.ci):diff(v.ap,today())+' (en curso)'}</td><td>${S.cands.filter(c=>c.vac===v.id).length}</td></tr>`).join('')}
+  </tbody></table></div></div>`}
+async function exportX(){if(!window.XLSX){toast('No se pudo cargar el generador de Excel.');return}
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.cands.map(c=>({Candidato:c.nom,DNI:c.dni,Celular:c.tel,Correo:c.email,Distrito:c.dist,Vacante:V(c.vac).tit,Etapa:V(c.vac).et[c.et],'Experiencia (años)':c.exp,Competencias:c.comp.join(', '),Certificaciones:c.cert.join(', '),Disponibilidad:c.disp,Canal:c.canales.join(', '),'Fecha de postulación':c.f,'Calificación del área':c.ev?c.ev.s:''}))),'Candidatos');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.vacs.map(v=>({Vacante:v.tit,Área:v.area,Plazas:v.n,Estado:v.est,Apertura:v.ap,Cierre:v.ci||'','Días de cobertura':v.ci?diff(v.ap,v.ci):'',Postulantes:S.cands.filter(c=>c.vac===v.id).length}))),'Vacantes');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.ints.map(i=>{const c=C(i.c);return {Fecha:i.d,Hora:i.h,Candidato:c?c.nom:'',Vacante:c?V(c.vac).tit:'',Modalidad:i.m,Entrevistador:U(i.e).nom}})),'Entrevistas');
+  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  if(!downloads){try{downloads=await window.claude?.use?.('downloads')}catch(e){}}
+  if(downloads){try{await downloads.save({filename:'Reporte_Talento360_'+today()+'.xlsx',data:new Uint8Array(buf)});toast('Reporte exportado')}catch(e){toast(e&&e.code==='declined'?'Descarga cancelada':'No se pudo descargar en esta vista')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='Reporte_Talento360_'+today()+'.xlsx';a.click();toast('Reporte exportado')}}
+
+/* ---------- Roles ---------- */
+function vRoles(){const P=[['Ver panel y alertas',1,1,0],['Recibir y registrar postulaciones',1,1,0],['Ver y editar la base de candidatos',1,1,0],['Mover candidatos entre etapas',1,1,0],['Crear vacantes y editar etapas',1,1,0],['Programar entrevistas',1,1,0],['Ver solo a sus finalistas y calificarlos',0,0,1],['Ver reportes y exportar a Excel',1,1,0],['Gestionar usuarios y permisos',1,0,0]];
+  const ck=b=>b?'<span style="color:var(--grn);font-weight:800">✔</span>':'<span class="mute">—</span>';
+  return `<div class="grid g2"><div class="card"><h3>Usuarios <button class="p" id="nUsr" style="min-height:34px;padding:5px 12px">+ Usuario</button></h3><div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Rol</th><th>Área</th></tr></thead><tbody>
+  ${S.users.map(u=>`<tr><td><b>${esc(u.nom)}</b><br><span class="sm mute">${esc(u.email)}</span></td><td><select data-rol="${u.id}" ${u.id===me.id?'disabled':''}>${Object.entries(ROL).map(([k,n])=>`<option value="${k}" ${u.rol===k?'selected':''}>${n}</option>`).join('')}</select></td><td>${esc(u.area)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h3>Matriz de permisos</h3><div class="scroll"><table><thead><tr><th>Permiso</th><th>Admin. RR. HH.</th><th>Analista</th><th>Jefe de área</th></tr></thead><tbody>
+  ${P.map(p=>`<tr><td>${p[0]}</td><td>${ck(p[1])}</td><td>${ck(p[2])}</td><td>${ck(p[3])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="sm mute">Los accesos diferenciados protegen los datos personales de los postulantes, de acuerdo con la Ley N.° 29733.</p></div></div>`}
+function newUser(){modal(`<h2>Nuevo usuario</h2><form id="uf" style="display:grid;gap:10px"><label>Nombre completo<input name="nom" required></label><label>Correo<input name="email" type="email" required></label>
+  <div class="two"><label>Rol<select name="rol">${Object.entries(ROL).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Área<input name="area" required value="Ventas"></label></div>
+  <p class="sm mute" style="margin:0">Contraseña inicial: demo123</p><div class="row"><button class="p">Crear</button><button class="x" type="button" data-close>Cancelar</button></div></form>`,(m,close)=>{
+  m.querySelector('#uf').onsubmit=e=>{e.preventDefault();const F=new FormData(e.target);const em=norm(F.get('email'));if(S.users.some(u=>norm(u.email)===em)){toast('Ese correo ya está registrado');return}
+   S.users.push({id:nid('u'),nom:F.get('nom').trim(),email:em,rol:F.get('rol'),area:F.get('area').trim()});close();save();toast('Usuario creado');render()}})}
+
+/* ---------- Jefe de área: finalistas ---------- */
+function vFin(){const mine=S.cands.filter(c=>{const v=V(c.vac);return v.jefe===me.id&&v.est==='Abierta'&&c.et===finIdx(v)});
+  const done=S.cands.filter(c=>c.ev&&c.ev.by===me.id&&!mine.includes(c));
+  return `<p class="demo">Como jefe(a) de área solo ves a los finalistas de tus vacantes; los demás datos del proceso quedan reservados a Recursos Humanos.</p>
+  <div class="grid g2">${mine.map(c=>`<div class="card"><h3>${esc(c.nom)}<span class="chip">${esc(V(c.vac).tit)}</span></h3>
+   <div class="sm">${anos(c.exp)} de experiencia · ${esc(c.disp)} · ${esc(c.dist)}</div><div style="margin:6px 0">${c.comp.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${c.cert.map(x=>`<span class="chip">🎓 ${esc(x)}</span>`).join('')}</div>
+   <div class="sm mute">📄 ${esc(c.cv)}</div>
+   ${c.ev?`<div class="al g"><span>Tu calificación: ${'★'.repeat(c.ev.s)}${'☆'.repeat(5-c.ev.s)} — «${esc(c.ev.c)}»</span><button class="x" data-ev="${c.id}">Editar</button></div>`:`<div class="al r"><span>Pendiente de tu evaluación</span><button class="p" data-ev="${c.id}">Calificar</button></div>`}</div>`).join('')||'<div class="card empty">No tienes finalistas pendientes.</div>'}</div>
+  ${done.length?`<div class="card" style="margin-top:16px"><h3>Evaluaciones anteriores</h3>${done.map(c=>`<div class="row sb" style="border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(c.nom)} · <span class="mute">${esc(V(c.vac).tit)}</span></span><span style="color:#d49a00">${'★'.repeat(c.ev.s)}${'☆'.repeat(5-c.ev.s)}</span></div>`).join('')}</div>`:''}`}
+function rate(id){const c=C(id);let s=c.ev?c.ev.s:0;
+  modal(`<h2>Calificar a ${esc(c.nom)}</h2><div class="stars" id="st"></div><label>Comentario para Recursos Humanos<textarea id="cm" rows="3" required>${esc(c.ev?c.ev.c:'')}</textarea></label>
+  <div class="row"><button class="p" id="rok">Enviar evaluación</button><button class="x" data-close>Cancelar</button></div>`,(m,close)=>{
+   const draw=()=>m.querySelector('#st').innerHTML=[1,2,3,4,5].map(n=>`<button data-s="${n}" class="${n<=s?'on':''}" aria-label="${n} estrellas">★</button>`).join('');draw();
+   m.querySelector('#st').onclick=e=>{if(e.target.dataset.s){s=+e.target.dataset.s;draw()}};
+   m.querySelector('#rok').onclick=()=>{const t=m.querySelector('#cm').value.trim();if(!s||!t){toast('Elige una calificación y escribe un comentario');return}
+    c.ev={s,c:t,by:me.id,f:today()};log(c,'Evaluado por el área: '+s+'/5');notify('Correo','Recursos Humanos',me.nom+' calificó a '+c.nom+' con '+s+'/5.');close();save();toast('Evaluación enviada a Recursos Humanos');render()}})}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-c],[data-vac],[data-merge],[data-sim],[data-ev],#link,#fclr,#edEt,#nVac,#nInt,#wPrev,#wNext,#wNow,#xls,#nUsr,#bell,#menu');
+  if(!$('#np').contains(e.target)&&!e.target.closest('#bell'))$('#np').style.display='none';
+  if(!t||t.closest('.md'))return;const d=t.dataset;
+  if(d.go)return go(d.go);
+  if(d.merge){const [a,b]=d.merge.split(',');return merge(a,b)}
+  if(d.sim)return simulate(d.sim);
+  if(d.ev)return rate(d.ev);
+  if(d.vac){sel.vac=d.vac;return go('seg')}
+  if(d.c)return ficha(d.c);
+  ({link:applyForm,fclr:()=>{sel.f={};render()},edEt:editStages,nVac:newVac,nInt:()=>schedule(),wPrev:()=>{sel.week--;render()},wNext:()=>{sel.week++;render()},wNow:()=>{sel.week=0;render()},xls:exportX,nUsr:newUser,
+    menu:()=>$('#side').classList.toggle('open'),
+    bell:()=>{const p=$('#np');const on=p.style.display==='block';p.style.display=on?'none':'block';if(!on){p.innerHTML='<b>Notificaciones enviadas</b><p class="sm mute" style="margin:4px 0">Envíos simulados de WhatsApp y correo en esta demostración.</p>'+(S.notifs.slice(0,25).map(n=>`<div class="n"><span class="tag" style="background:${/WhatsApp/.test(n.canal)?'var(--wa)':'var(--blu)'}">${esc(n.canal)}</span> <b>${esc(n.para)}</b><br>${esc(n.t)}<br><span class="sm mute">${esc(n.f)}</span></div>`).join('')||'<div class="empty">Sin notificaciones.</div>');S.notifs.forEach(n=>n.r=1);save();badge()}}}[t.id]||(()=>{}))()});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='bulk'&&t.files.length)return bulkFiles([...t.files]);
+  if(t.dataset.f!==undefined){sel.f[t.dataset.f]=t.value;return render()}
+  if(t.id==='sv'){sel.vac=t.value;return render()}
+  if(t.dataset.mv)return moveC(t.dataset.mv,+t.value);
+  if(t.dataset.rol){const u=S.users.find(x=>x.id===t.dataset.rol);u.rol=t.value;save();toast('Rol actualizado: '+u.nom);render()}});
+let qT;document.addEventListener('input',e=>{if(e.target.id==='fq'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{sel.f.q=v;render();const i=$('#fq');i.focus();i.setSelectionRange(v.length,v.length)},250)}});
+let drag=null;
+document.addEventListener('dragstart',e=>{const k=e.target.closest?.('.kc');if(k){drag=k.dataset.k;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag)}});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('.col');if(c&&drag){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest?.('.col');if(c&&drag){e.preventDefault();const id=drag;drag=null;moveC(id,+c.dataset.col)}});
+document.addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.ov');if(o)o.remove();else document.querySelector('.dr')?.remove()}});
+
+/* ---------- sesión ---------- */
+function enter(u){me=u;view=ACC[u.rol][0];try{sessionStorage.setItem('t360me',u.id)}catch(e){}
+  $('#login').style.display='none';$('#app').style.display='grid';$('#meName').textContent=u.nom;$('#meRole').textContent=ROL[u.rol];$('#meCo').textContent=S.co;render()}
+$('#quick').innerHTML=S.users.slice(0,3).map(u=>`<button type="button" data-q="${u.id}"><span>${esc(u.nom)}<br><small>${esc(u.email)}</small></span><span class="chip">${ROL[u.rol]}</span></button>`).join('');
+$('#quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const u=S.users.find(x=>x.id===b.dataset.q);$('#le').value=u.email;$('#lp').value='demo123'}};
+$('#lf').onsubmit=e=>{e.preventDefault();const u=S.users.find(x=>norm(x.email)===norm($('#le').value));
+  if(!u||$('#lp').value!=='demo123'){$('#lerr').textContent='Correo o contraseña incorrectos.';return}$('#lerr').textContent='';enter(u)};
+$('#out').onclick=()=>{me=null;try{sessionStorage.removeItem('t360me')}catch(e){}document.querySelector('.dr')?.remove();$('#app').style.display='none';$('#login').style.display='grid';$('#lp').value=''};
+$('#reset').onclick=()=>modal(`<h2>Reiniciar la demostración</h2><p style="margin:0">Se borrarán los cambios hechos en este navegador y se cargarán de nuevo los datos de ejemplo.</p><div class="row"><button class="p" id="rk">Reiniciar</button><button class="x" data-close>Cancelar</button></div>`,(m,close)=>{
+  m.querySelector('#rk').onclick=()=>{const id=me.id;S=seed();save();close();sel={vac:null,week:0,f:{}};enter(S.users.find(u=>u.id===id)||S.users[0]);toast('Demostración reiniciada')}});
+try{const id=sessionStorage.getItem('t360me');const u=id&&S.users.find(x=>x.id===id);if(u)enter(u)}catch(e){}
+(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){}})();
+}
+</script>
+</body>
+</html>
